@@ -1,0 +1,26 @@
+/* dashboard-specific styling */
+.admin-header{background:linear-gradient(90deg,#ffe8c4,#ffbe60);padding:1rem 1.5rem;border-radius:0 0 1.2rem 1.2rem;margin-bottom:0.5rem;display:inline-block;}
+.admin-header h1{font-size:1.6rem;font-weight:800;color:#1a1a2e;letter-spacing:1px;}
+.admin-subtitle{font-size:0.9rem;color:#555;margin:0.5rem 0 1rem 0;}
+
+/* reuse same styles from admin.component.css */
+
+.admin-stats .stat-card{padding:1.6rem 1.8rem;}
+.admin-stats .stat-value{font-size:3.2rem;color:#1a1a2e;}
+.admin-stats .stat-label{font-size:1rem;color:#666;}
+
+.chart-panel{min-height:240px;}
+.pie-chart{height:140px;}
+.bar-chart{background:#fff;position:relative;}
+.bar-chart::before{
+  content:'';position:absolute;top:0;left:0;right:0;bottom:0;
+  background:repeating-linear-gradient(
+    to top,
+    transparent,
+    transparent 20px,
+    rgba(0,0,0,0.05) 20px,
+    rgba(0,0,0,0.05) 21px
+  );
+  pointer-events:none;
+}
+.bar{background:#1a1a2e;width:18px;}

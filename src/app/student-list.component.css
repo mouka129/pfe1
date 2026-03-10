@@ -1,0 +1,17 @@
+/* styles for the student list view (copied from admin.component.css) */
+.search-row { margin: 1rem 0; }
+.search-row input { width: 100%; padding: 0.6rem 1rem; border: 1px solid #ccc; border-radius: 0.6rem; }
+.result-count { font-size: 0.9rem; color: #555; margin-bottom: 0.5rem; }
+.status-badge { padding: 0.2rem 0.6rem; border-radius: 0.6rem; font-size: 0.82rem; }
+.status-badge.active { background: #c8e6c9; color: #2e7d32; }
+.status-badge.inactive { background: #ffcdd2; color: #c62828; }
+.students-panel { margin-top: 1.5rem; }
+.students-table { width: 100%; border-collapse: collapse; }
+.students-table th, .students-table td { text-align: left; padding: 0.6rem; }
+.students-table tbody tr:hover { background: #f7f7f7; }
+.spec-badge { background: #ffe8c4; padding: 0.2rem 0.6rem; border-radius: 0.6rem; font-size: 0.82rem; }
+.students-table td a { color: #e07800; text-decoration: none; }
+.students-table td a:hover { text-decoration: underline; }
+.students-table .green { color: #2e7d32; font-weight: 700; }
+.students-table .orange { color: #e07800; font-weight: 700; }
+.students-table .red { color: #c62828; font-weight: 700; }

@@ -1,0 +1,21 @@
+<div class="admin-layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/isgi-sfax-logo-removebg-preview.png" alt="ISGI" class="sidebar-isgi-logo">
+      <span class="sidebar-title">Logi<span class="highlight">Link</span></span>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item" routerLink="dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"><span class="nav-icon">📊</span> Tableau de board</a>
+      <a class="nav-item" routerLink="students" routerLinkActive="active"><span class="nav-icon">👤</span> Étudiants</a>
+      <a class="nav-item" routerLink="companies" routerLinkActive="active"><span class="nav-icon">🔗</span> Matching entreprises</a>
+      <a class="nav-item" routerLink="formations" routerLinkActive="active"><span class="nav-icon">📚</span> Formations</a>
+      <a class="nav-item" routerLink="reports" routerLinkActive="active"><span class="nav-icon">📄</span> Rapports</a>
+      <a class="nav-item" routerLink="settings" routerLinkActive="active"><span class="nav-icon">⚙️</span> Paramètres</a>
+    </nav>
+    <button class="logout-btn" (click)="logout()">Déconnexion</button>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

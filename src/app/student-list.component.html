@@ -1,0 +1,26 @@
+<div class="admin-header">
+  <h1><span class="nav-icon">👤</span> Étudiants</h1>
+  <span class="admin-subtitle">Liste complète des étudiants inscrits</span>
+</div>
+<div class="search-row">
+  <input type="text" placeholder="Rechercher par nom, ID ou spécialité..." [(ngModel)]="searchTerm" />
+</div>
+<div class="result-count">{{filteredStudents.length}} étudiant(s) trouvé(s)</div>
+<div class="panel students-panel">
+  <table class="students-table">
+    <thead>
+      <tr><th>ID</th><th>Nom complet</th><th>Email</th><th>Spécialisation</th><th>Score CV</th><th>Statut</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of filteredStudents">
+        <td>{{s.id}}</td>
+        <td>{{s.fullName}}</td>
+        <td>{{s.email}}</td>
+        <td><span class="spec-badge">{{s.spec}}</span></td>
+        <td><span [class.green]="s.score>=80" [class.orange]="s.score>=60&&s.score<80" [class.red]="s.score<60">{{s.score}}/100</span></td>
+        <td><span class="status-badge" [class.active]="s.status==='Actif'" [class.inactive]="s.status!=='Actif'">{{s.status}}</span></td>
+        <td><a href="#">👁️</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

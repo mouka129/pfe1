@@ -1,0 +1,48 @@
+<div class="admin-header">
+  <h1>TABLEAU DE BOARD ADMIN</h1>
+</div>
+<div class="admin-subtitle">Vue d’ensemble</div>
+<div class="stats-row admin-stats">
+  <div class="stat-card" *ngFor="let v of [stats[0].value, stats[1].value, stats[2].value, stats[3].value] ; let i = index">
+    <div class="stat-info">
+      <span class="stat-label">
+        {{ ['Étudiants inscrits','Entreprises partenaires','Formations actives','Taux de matching'][i] }}
+      </span>
+      <span class="stat-value">{{ v }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="panels-row admin-panels">
+  <div class="panel chart-panel">
+    <h3>Répartition par spécialité</h3>
+    <div class="pie-chart">
+      <div *ngFor="let d of distribution" class="pie-segment" [style.background]="d.color" [style.flex]="d.value"></div>
+    </div>
+    <div class="legend">
+      <span *ngFor="let d of distribution"><span class="legend-color" [style.background]="d.color"></span>{{d.label}}</span>
+    </div>
+  </div>
+  <div class="panel chart-panel">
+    <h3>Evolution des inscriptions</h3>
+    <div class="bar-chart">
+      <div *ngFor="let r of registrations" class="bar" [style.height.px]="r.count"></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel students-panel">
+  <h3>Derniers étudiants inscrits</h3>
+  <table class="students-table">
+    <thead><tr><th>Étudiant</th><th>ID</th><th>Spécialisation</th><th>Score CV</th><th>Actions</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let s of recentStudents">
+        <td>{{s.name}}</td>
+        <td>{{s.id}}</td>
+        <td><span class="spec-badge">{{s.spec}}</span></td>
+        <td><span [class.green]="s.score>=80" [class.orange]="s.score>=60&&s.score<80" [class.red]="s.score<60">{{s.score}}/100</span></td>
+        <td><a href="#">Voir profil</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
